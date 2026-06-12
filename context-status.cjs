@@ -5,6 +5,7 @@ const os = require('os');
 // === 模型上下文窗口 ===
 const WINDOWS = {
   'deepseek-v4-flash': 131072, 'deepseek-v4-pro': 131072,
+  'deepseek-v4-flash[1M]': 1048576, 'deepseek-v4-pro[1M]': 1048576,
   'haiku': 131072, 'sonnet': 131072, 'opus': 200000, 'default': 200000
 };
 
@@ -93,8 +94,9 @@ const icon = ICON_TABLE.find(([t]) => pct < t)[1];
 // === 百分比 ===
 const pctStr = String(pct).padStart(2, ' ') + '%';
 
-// === Token 用量 ===
-const tokStr = totalTokens > 1000 ? Math.round(totalTokens/1000) + 'K' : String(totalTokens);
+// === 剩余 Token ===
+const remainT = Math.max(0, maxT - totalTokens);
+const tokStr = remainT > 1000 ? Math.round(remainT/1000) + 'K' : String(remainT);
 
 // === 输出 ===
 console.log('⬢ ' + dir + '  │  [' + shortM + ']  │  ' + bar + '  ' + pctStr + '  ' + tokStr + '  ' + icon);
